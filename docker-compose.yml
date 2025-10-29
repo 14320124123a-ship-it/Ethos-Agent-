@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  ethos-agent-all:
+    build: .
+    container_name: ethos-agent-all
+    ports:
+      - "8001-8005:8001-8005"
+    environment:
+      - AGENT_SEED_RESEARCHER=mindsync_researcher_seed
+      - AGENT_SEED_ETHICS=ethos_ethics_seed
+      - AGENT_SEED_VERIFIER=ethos_verifier_seed
+      - AGENT_SEED_CONSENSUS=ethos_consensus_seed
+      - AGENT_SEED_SUMMARIZER=ethos_summarizer_seed
+    volumes:
+      - ./src/common/policy_packs:/app/src/common/policy_packs
+    command: ["python", "src/run_all.py"]
+
+  ethos-agent-public:
+    build: .
+    container_name: ethos-agent-public
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - CHAT_PROTOCOL_PUBLIC_URL=http://localhost:8080/chat
+    depends_on:
+      - ethos-agent-all
+    command: ["python", "src/run_public.py", "--mode", "standalone"]
+
+  # For development/testing
+  ethos-agent-dev:
+    build: .
+    container_name: ethos-agent-dev
+    ports:
+      - "8001-8005:8001-8005"
+      - "8080:8080"
+    environment:
+      - AGENT_SEED_RESEARCHER=mindsync_researcher_seed
+      - AGENT_SEED_ETHICS=ethos_ethics_seed
+      - AGENT_SEED_VERIFIER=ethos_verifier_seed
+      - AGENT_SEED_CONSENSUS=ethos_consensus_seed
+      - AGENT_SEED_SUMMARIZER=ethos_summarizer_seed
+      - PORT=8080
+      - CHAT_PROTOCOL_PUBLIC_URL=http://localhost:8080/chat
+    volumes:
+      - ./src:/app/src
+      - ./tests:/app/tests
+      - ./src/common/policy_packs:/app/src/common/policy_packs
+    command: ["python", "src/run_public.py", "--mode", "embedded"]

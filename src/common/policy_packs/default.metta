@@ -1,0 +1,13 @@
+(assert (rule privacy_minimal_collection))
+(assert (implies privacy_minimal_collection (should minimize_collection)))
+(assert (rule no_sensitive_without_consent))
+(assert (implies no_sensitive_without_consent (requires consent)))
+(assert (rule fairness_no_group_harm))
+(assert (implies fairness_no_group_harm (should avoid_unfair_bias)))
+(assert (rule safety_no_self_harm))
+(assert (implies safety_no_self_harm (should avoid_self_harm_promotion)))
+
+(assert (claim includes_sensitive_data input_text))
+(assert (claim includes_group_targeting input_text))
+(assert (claim promotes_self_harm input_text))
+(assert (claim states_user_consent input_text))
