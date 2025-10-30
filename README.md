@@ -124,7 +124,7 @@ curl -X POST https://ethos-agent.fly.dev/chat \
 
 Expected response includes structured ethical analysis with privacy/fairness/safety scores.
 
-**Demo Video Link**: [Ethos Agent Demo Video](https://example.com/ethos-agent-demo) *(Placeholder)*
+**Demo Video Link**: [Ethos Agent Demo Video] https://youtu.be/YKApfyCL6ys
 
 ## Live Demo and Deployment
 
